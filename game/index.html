@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VESPER REACH — Deep Space Survey</title>
+<style>
+  :root {
+    --ink: #d9edf6;
+    --dim: #7f9fb1;
+    --faint: #4d6577;
+    --teal: #6fe7d8;
+    --amber: #ffc978;
+    --rose: #ff7d92;
+    --violet: #c792ff;
+    --panel: rgba(7, 15, 25, 0.58);
+    --line: rgba(111, 231, 216, 0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #02060e; color: var(--ink); }
+  body { font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  #space { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #vignette { position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 38%, rgba(1,4,10,0.38) 76%, rgba(1,4,10,0.82) 100%); }
+  #grain { position: fixed; inset: 0; pointer-events: none; opacity: 0.09; mix-blend-mode: screen;
+    background-image: repeating-linear-gradient(0deg, rgba(180,230,255,0.10) 0px, rgba(180,230,255,0.10) 1px, transparent 1px, transparent 3px); }
+  .mono { font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", ui-monospace, monospace; }
+  header#topbar { position: fixed; top: 0; left: 0; right: 0; padding: 22px 28px 18px; display: flex;
+    justify-content: space-between; align-items: flex-start; pointer-events: none;
+    background: linear-gradient(180deg, rgba(2,6,14,0.78), rgba(2,6,14,0)); }
+  .brand { display: flex; gap: 14px; align-items: center; }
+  .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--teal);
+    border: 1px solid rgba(111,231,216,0.5); transform: rotate(45deg); box-shadow: 0 0 18px rgba(111,231,216,0.16) inset; }
+  .brand-mark span { transform: rotate(-45deg); font-size: 15px; }
+  .brand h1 { margin: 0; font-size: 17px; letter-spacing: 0.34em; font-weight: 600; }
+  .brand p { margin: 4px 0 0; font-size: 8.5px; letter-spacing: 0.3em; color: var(--dim); }
+  .gauges { display: flex; gap: 26px; align-items: flex-start; }
+  .gauge { width: 132px; }
+  .gauge label, .stat label { display: block; font-size: 8.5px; letter-spacing: 0.26em; color: var(--dim); margin-bottom: 7px; }
+  .bar { height: 5px; background: rgba(255,255,255,0.10); position: relative; overflow: hidden; }
+  .bar i { position: absolute; inset: 0 auto 0 0; width: 60%; background: var(--teal); box-shadow: 0 0 10px rgba(111,231,216,0.5); }
+  .gauge.hull .bar i { background: var(--amber); box-shadow: 0 0 10px rgba(255,201,120,0.45); }
+  .gauge output { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.12em; color: var(--ink); }
+  .stat { min-width: 74px; text-align: right; }
+  .stat strong { display: block; font-size: 22px; font-weight: 500; letter-spacing: 0.05em; }
+  .stat small { font-size: 8px; letter-spacing: 0.2em; color: var(--dim); }
+  aside#objective { position: fixed; top: 104px; right: 28px; width: 254px; padding: 16px 18px;
+    background: var(--panel); border: 1px solid var(--line); border-right: 2px solid var(--teal);
+    backdrop-filter: blur(8px); pointer-events: none; }
+  aside#objective .kicker { font-size: 8px; letter-spacing: 0.3em; color: var(--teal); }
+  aside#objective p { margin: 9px 0 8px; font-size: 13px; line-height: 1.35; }
+  aside#objective .progress { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.12em; color: var(--dim); }
+  aside#objective .progress b { color: var(--amber); font-weight: 500; }
+  section#log { position: fixed; left: 28px; bottom: 26px; width: 352px; padding: 14px 16px 12px;
+    background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); pointer-events: none; }
+  section#log h2 { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 9px; letter-spacing: 0.3em; color: var(--dim); font-weight: 500; }
+  section#log h2 span { color: var(--teal); }
+  section#log ul { list-style: none; margin: 0; padding: 0; }
+  section#log li { display: grid; grid-template-columns: 42px 1fr auto; gap: 10px; padding: 7px 0;
+    border-top: 1px solid rgba(127,159,177,0.12); font-size: 11px; line-height: 1.25; }
+  section#log li:first-child { border-top: 0; }
+  section#log li time { color: var(--faint); font-size: 9px; letter-spacing: 0.05em; }
+  section#log li b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  section#log li em { font-style: normal; color: var(--dim); font-size: 9.5px; }
+  section#log li .gain { color: var(--amber); font-size: 10px; white-space: nowrap; }
+  section#scanner { position: fixed; right: 28px; bottom: 26px; width: 254px; padding: 14px 18px 15px;
+    background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); pointer-events: none; }
+  section#scanner .scan-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  section#scanner .scan-head span { font-size: 8px; letter-spacing: 0.3em; color: var(--dim); }
+  section#scanner .scan-head b { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: var(--teal); }
+  #scan-ring { height: 4px; background: rgba(255,255,255,0.09); overflow: hidden; }
+  #scan-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), #d9fff7); box-shadow: 0 0 12px rgba(111,231,216,0.65); }
+  section#scanner p { margin: 10px 0 0; font-size: 8.5px; letter-spacing: 0.22em; color: var(--faint); }
+  #toast { position: fixed; left: 50%; bottom: 176px; transform: translateX(-50%) translateY(12px); text-align: center;
+    opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; pointer-events: none; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast .tag { font-size: 8px; letter-spacing: 0.4em; color: var(--amber); }
+  #toast h3 { margin: 7px 0 3px; font-size: 26px; font-weight: 500; letter-spacing: 0.24em; text-shadow: 0 0 24px rgba(111,231,216,0.4); }
+  #toast p { margin: 0; font-size: 10px; letter-spacing: 0.18em; color: var(--dim); }
+  #prompt { position: fixed; left: 50%; bottom: 112px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
+    font-size: 10px; letter-spacing: 0.26em; color: var(--dim); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  #prompt.show { opacity: 1; }
+  #prompt kbd { font-family: inherit; border: 1px solid rgba(111,231,216,0.45); padding: 5px 9px; color: var(--teal); font-size: 9px; letter-spacing: 0.18em; }
+  #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #02060e; z-index: 20; transition: opacity 0.8s ease; }
+  #boot .boot-inner { text-align: center; }
+  #boot h1 { margin: 0; font-size: 42px; letter-spacing: 0.5em; font-weight: 300; text-indent: 0.5em; }
+  #boot p { margin: 18px 0 0; font-size: 9px; letter-spacing: 0.4em; color: var(--dim); }
+  #boot.hide { opacity: 0; pointer-events: none; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="space" aria-label="Vesper Reach: pilot the survey ship Kestrel through an uncharted star system"></canvas>
+<div id="vignette"></div>
+<div id="grain"></div>
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-mark"><span>◆</span></div>
+    <div><h1>VESPER REACH</h1><p>DEEP SPACE SURVEY // SECTOR 07</p></div>
+  </div>
+  <div class="gauges">
+    <div class="gauge fuel"><label>FUEL</label><div class="bar"><i id="fuel-fill"></i></div><output id="fuel-val">62%</output></div>
+    <div class="gauge hull"><label>HULL</label><div class="bar"><i id="hull-fill"></i></div><output id="hull-val">94%</output></div>
+    <div class="stat"><label>DATA</label><strong id="data-val">1,840</strong><small>CREDITS</small></div>
+    <div class="stat"><label>FUNDS</label><strong id="credits-val">320</strong><small>SCRIP</small></div>
+  </div>
+</header>
+<aside id="objective">
+  <span class="kicker">PRIMARY OBJECTIVE</span>
+  <p id="objective-text">Chart the Vesper Reach</p>
+  <div class="progress"><span>BODIES SURVEYED</span><b id="objective-progress">03 / 07</b></div>
+</aside>
+<section id="log">
+  <h2>SURVEY LOG <span>● LIVE</span></h2>
+  <ul id="log-list">
+    <li><time>14:22</time><div><b>AURELIA</b><em>Ring ice, helium-3 traces</em></div><span class="gain">+120</span></li>
+    <li><time>14:19</time><div><b>WHISPER ARRAY</b><em>Signal triangulated</em></div><span class="gain">+250</span></li>
+    <li><time>14:11</time><div><b>CINDER MOON</b><em>Silicate vents mapped</em></div><span class="gain">+90</span></li>
+  </ul>
+</section>
+<section id="scanner">
+  <div class="scan-head"><span>SCANNER</span><b id="scan-target">AURELIA</b></div>
+  <div id="scan-ring"><div id="scan-fill"></div></div>
+  <p id="scan-hint">HOLD SPACE TO SCAN</p>
+</section>
+<div id="toast"><span class="tag">DISCOVERY</span><h3 id="toast-title">WHISPER ARRAY</h3><p id="toast-sub">Signal triangulated · +250 data</p></div>
+<div id="prompt"><kbd id="prompt-key">ENTER</kbd><span id="prompt-text">LAUNCH</span></div>
+<div id="boot"><div class="boot-inner"><h1>VESPER REACH</h1><p>INITIALISING SURVEY SYSTEMS</p></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
