@@ -243,7 +243,7 @@ function drawRover(context, rover, surface, time) {
   const tilt = rover.tilt;
   context.save();
   context.translate(rover.x, rover.y - 8);
-  context.scale(1.28, 1.28);
+  context.scale(1.45, 1.45);
   context.rotate(tilt);
   // Shadow.
   context.fillStyle = 'rgba(0,0,0,0.28)';

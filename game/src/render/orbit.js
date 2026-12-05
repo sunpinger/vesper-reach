@@ -154,6 +154,7 @@ function drawStation(context, station, time) {
 function drawShip(context, ship, time) {
   context.save();
   context.translate(ship.x, ship.y);
+  context.scale(1.35, 1.35);
   context.rotate(ship.angle);
   const flame = ship.thrusting ? 1 : 0.2;
   if (ship.thrusting) {
