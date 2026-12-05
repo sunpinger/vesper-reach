@@ -27,7 +27,7 @@ export function drawOrbit(context, world, camera, time, options = {}) {
     context.translate(body.x, body.y);
     drawPlanet(context, body, time, {
       radius: body.radius,
-      scan: body.scanned ? 1 : ship.scanning === body ? ship.scanProgress : 0,
+      scan: ship.scanning === body ? ship.scanProgress : 0,
       ringBehind: false,
     });
     context.restore();

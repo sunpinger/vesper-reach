@@ -19,7 +19,7 @@ function featuresFor(body) {
     }
   } else {
     for (let i = 0; i < 9; i += 1) {
-      features.bands.push({ y: -0.82 + i * 0.2, h: 0.05 + random() * 0.11, a: 0.04 + random() * 0.07, drift: random() * 2 });
+      features.bands.push({ y: -0.82 + i * 0.2, h: 0.05 + random() * 0.11, a: 0.07 + random() * 0.10, drift: random() * 2 });
     }
     for (let i = 0; i < 8; i += 1) {
       features.spots.push({ x: (random() * 2 - 1) * 0.7, y: (random() * 2 - 1) * 0.7, rx: 0.08 + random() * 0.2, ry: 0.03 + random() * 0.08, a: 0.05 + random() * 0.08 });
