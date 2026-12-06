@@ -79,6 +79,7 @@ export function drawSurface(context, surface, cameraX, time, width = 1280, heigh
   drawBeacon(context, surface, cameraX, time);
 
   drawLander(context, 118, surface.terrain(118), time, body);
+  drawRuin(context, 1420, surface.terrain(1420), time, body);
   for (const sample of surface.samples) {
     if (!sample.taken) drawSample(context, sample, time);
   }
@@ -207,6 +208,33 @@ function drawLander(context, x, groundY, time, body) {
   context.arc(0, -92, 3.5, 0, TAU);
   context.fill();
   context.scale(1, 1);
+  context.restore();
+}
+
+function drawRuin(context, x, groundY, time, body) {
+  const tint = body.tint ?? '#b6a38e';
+  const pulse = 0.55 + 0.45 * Math.sin(time * 1.4);
+  context.save();
+  context.translate(x, groundY);
+  context.fillStyle = darken(tint, 105);
+  context.beginPath();
+  context.moveTo(-44, 0); context.lineTo(-30, -150); context.lineTo(-12, -150); context.lineTo(-18, 0); context.closePath(); context.fill();
+  context.beginPath();
+  context.moveTo(28, 0); context.lineTo(18, -150); context.lineTo(38, -150); context.lineTo(50, 0); context.closePath(); context.fill();
+  context.beginPath();
+  context.moveTo(-34, -148); context.quadraticCurveTo(4, -212, 34, -148); context.lineTo(28, -138); context.quadraticCurveTo(2, -190, -28, -138); context.closePath(); context.fill();
+  context.strokeStyle = `rgba(143,245,255,${0.28 + pulse * 0.25})`;
+  context.lineWidth = 1.4;
+  for (let i = 0; i < 4; i += 1) {
+    context.beginPath();
+    context.moveTo(-26 + i * 4, -20 - i * 26);
+    context.lineTo(-17 + i * 3, -30 - i * 26);
+    context.stroke();
+  }
+  context.fillStyle = `rgba(143,245,255,${0.45 + pulse * 0.3})`;
+  context.beginPath();
+  context.arc(3, -190, 2.4, 0, TAU);
+  context.fill();
   context.restore();
 }
 
