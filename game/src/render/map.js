@@ -74,6 +74,20 @@ export function drawMap(context, system, ship, selected, time, width = 1280, hei
   }
   context.setLineDash([]);
 
+  // Named regions give the chart a sense of scale beyond the survey targets.
+  context.save();
+  context.fillStyle = 'rgba(111,231,216,0.14)';
+  context.font = '9px "SFMono-Regular", ui-monospace, monospace';
+  context.textAlign = 'center';
+  const regions = [
+    ['VESTA SHOAL', 0.26, 0.20], ['CINDER CLUSTER', 0.34, 0.56],
+    ['AURELIA FIELDS', 0.70, 0.28], ['OUTER DRIFT', 0.64, 0.82],
+  ];
+  for (const [label, rx, ry] of regions) {
+    context.fillText(label, offsetX + SECTOR.width * scale * rx, offsetY + SECTOR.height * scale * ry);
+  }
+  context.restore();
+
   // Route from ship to the selected body.
   if (selected) {
     const sx = mapX(ship.x);
@@ -120,7 +134,16 @@ export function drawMap(context, system, ship, selected, time, width = 1280, hei
       context.ellipse(0, 0, r * 1.7, r * 0.5, -0.3, 0, TAU);
       context.stroke();
     }
-    if (body.minor) { context.restore(); continue; }
+    if (body.minor) {
+      if (body.radius > 55) {
+        context.fillStyle = 'rgba(127,159,177,0.5)';
+        context.font = '6px "SFMono-Regular", ui-monospace, monospace';
+        context.textAlign = 'center';
+        context.fillText(body.name, 0, r + 9);
+      }
+      context.restore();
+      continue;
+    }
     context.fillStyle = body.scanned ? PALETTE.teal : 'rgba(127,159,177,0.6)';
     context.font = '8px "SFMono-Regular", ui-monospace, monospace';
     context.textAlign = 'center';
@@ -253,6 +276,23 @@ function drawMapPanels(context, system, ship, selected, width, height) {
   context.font = '10px "Avenir Next", "Helvetica Neue", sans-serif';
   wrapText(context, selected.lore, panelX + 20, panelY + 342, panelW - 40, 16);
 
+  context.fillStyle = 'rgba(127,159,177,0.55)';
+  context.font = '7px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('ACTIVE CONTRACTS', panelX + 20, panelY + 438);
+  const contracts = [
+    ['Chart Aurelia\'s ring', '+120'],
+    ['Recover the Whisper signal', '+250'],
+    ['Wake the Vesta Gate', '+300'],
+  ];
+  contracts.forEach(([name, pay], index) => {
+    const cy = panelY + 458 + index * 18;
+    context.fillStyle = PALETTE.teal;
+    context.fillText(`○ ${name}`, panelX + 20, cy);
+    context.textAlign = 'right';
+    context.fillStyle = PALETTE.amber;
+    context.fillText(pay, panelX + panelW - 20, cy);
+    context.textAlign = 'left';
+  });
   context.fillStyle = 'rgba(127,159,177,0.5)';
   context.font = '7px "SFMono-Regular", ui-monospace, monospace';
   context.fillText(`SEED ${selected.seed} // ${selected.surface ? 'LANDABLE' : 'ORBITAL ONLY'}`, panelX + 20, panelY + panelH - 20);

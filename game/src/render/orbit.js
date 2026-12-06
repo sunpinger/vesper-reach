@@ -58,8 +58,56 @@ export function drawOrbit(context, world, camera, time, options = {}) {
     context.restore();
   }
 
+  drawRadar(context, system, ship, width, height);
   if (ship.scanning && ship.scanProgress > 0) drawAnalysis(context, ship.scanning, ship.scanProgress, width, height);
   if (options.title !== false) drawTitle(context, height);
+}
+
+function drawRadar(context, system, ship, width, height) {
+  const cx = 98;
+  const cy = 392;
+  const radius = 92;
+  context.save();
+  context.fillStyle = 'rgba(7,15,25,0.62)';
+  context.beginPath();
+  context.arc(cx, cy, radius + 12, 0, TAU);
+  context.fill();
+  context.strokeStyle = 'rgba(111,231,216,0.22)';
+  context.lineWidth = 1;
+  context.beginPath();
+  context.arc(cx, cy, radius + 12, 0, TAU);
+  context.stroke();
+  for (const factor of [0.38, 0.68, 0.98]) {
+    context.strokeStyle = 'rgba(111,231,216,0.10)';
+    context.beginPath();
+    context.arc(cx, cy, radius * factor, 0, TAU);
+    context.stroke();
+  }
+  context.strokeStyle = 'rgba(111,231,216,0.10)';
+  context.beginPath();
+  context.moveTo(cx - radius, cy); context.lineTo(cx + radius, cy);
+  context.moveTo(cx, cy - radius); context.lineTo(cx, cy + radius);
+  context.stroke();
+  for (const body of system.bodies) {
+    const dx = (body.x - ship.x) * 0.032;
+    const dy = (body.y - ship.y) * 0.032;
+    if (Math.hypot(dx, dy) > radius - 4) continue;
+    context.fillStyle = body.minor ? 'rgba(127,159,177,0.45)' : body.tint;
+    context.globalAlpha = body.scanned ? 1 : 0.55;
+    context.beginPath();
+    context.arc(cx + dx, cy + dy, body.minor ? 1.2 : 2.8, 0, TAU);
+    context.fill();
+  }
+  context.globalAlpha = 1;
+  context.fillStyle = PALETTE.amber;
+  context.beginPath();
+  context.moveTo(cx, cy - 4); context.lineTo(cx + 3.5, cy + 4); context.lineTo(cx - 3.5, cy + 4); context.closePath();
+  context.fill();
+  context.fillStyle = 'rgba(127,159,177,0.7)';
+  context.font = '7px "SFMono-Regular", ui-monospace, monospace';
+  context.textAlign = 'center';
+  context.fillText('LOCAL SCAN', cx, cy - radius - 20);
+  context.restore();
 }
 
 function drawStar(context, star, time) {
