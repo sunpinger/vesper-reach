@@ -5,24 +5,37 @@ import { TAU } from '../math.js';
 
 export function drawTitleScreen(context, time, width = 1280, height = 720) {
   const shade = context.createLinearGradient(0, 0, 0, height);
-  shade.addColorStop(0, 'rgba(2,6,14,0.35)');
-  shade.addColorStop(0.55, 'rgba(2,6,14,0.10)');
-  shade.addColorStop(1, 'rgba(2,6,14,0.65)');
+  shade.addColorStop(0, 'rgba(2,6,14,0.55)');
+  shade.addColorStop(0.55, 'rgba(2,6,14,0.22)');
+  shade.addColorStop(1, 'rgba(2,6,14,0.72)');
   context.fillStyle = shade;
+  context.fillRect(0, 0, width, height);
+  const veil = context.createRadialGradient(width / 2, height / 2 - 44, 80, width / 2, height / 2 - 44, 560);
+  veil.addColorStop(0, 'rgba(2,6,14,0.64)');
+  veil.addColorStop(0.6, 'rgba(2,6,14,0.24)');
+  veil.addColorStop(1, 'rgba(2,6,14,0)');
+  context.fillStyle = veil;
   context.fillRect(0, 0, width, height);
 
   context.textAlign = 'center';
   context.fillStyle = 'rgba(111,231,216,0.9)';
   context.font = '9px "SFMono-Regular", ui-monospace, monospace';
   context.fillText('DEEP SPACE SURVEY // SECTOR 07', width / 2, height / 2 - 96);
+  context.save();
+  context.shadowColor = 'rgba(0,0,0,0.85)';
+  context.shadowBlur = 24;
   context.fillStyle = PALETTE.ink;
-  context.font = '300 64px "Avenir Next", "Helvetica Neue", sans-serif';
+  context.font = '300 72px "Avenir Next", "Helvetica Neue", sans-serif';
   context.letterSpacing = '18px';
   context.fillText('VESPER REACH', width / 2, height / 2 - 32);
   context.letterSpacing = '0px';
+  context.restore();
   context.fillStyle = 'rgba(217,237,246,0.6)';
   context.font = '11px "Avenir Next", "Helvetica Neue", sans-serif';
   context.fillText('Chart seven lost worlds. Find the gate before the dark finds you.', width / 2, height / 2 + 12);
+  context.fillStyle = 'rgba(111,231,216,0.6)';
+  context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('27 WORLDS  ·  7 SURVEY TARGETS  ·  3 ACTIVE CONTRACTS', width / 2, height / 2 + 36);
 
   const pulse = 0.55 + Math.sin(time * 2.4) * 0.25;
   context.fillStyle = `rgba(255,201,120,${pulse})`;
