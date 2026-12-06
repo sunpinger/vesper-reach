@@ -34,7 +34,7 @@
   .brand-mark span { transform: rotate(-45deg); font-size: 15px; }
   .brand h1 { margin: 0; font-size: 17px; letter-spacing: 0.34em; font-weight: 600; }
   .brand p { margin: 4px 0 0; font-size: 8.5px; letter-spacing: 0.3em; color: var(--dim); }
-  .gauges { display: flex; gap: 26px; align-items: flex-start; }
+  .gauges { display: flex; gap: 18px; align-items: flex-start; }
   .gauge { width: 132px; }
   .gauge label, .stat label { display: block; font-size: 8.5px; letter-spacing: 0.26em; color: var(--dim); margin-bottom: 7px; }
   .bar { height: 5px; background: rgba(255,255,255,0.10); position: relative; overflow: hidden; }
@@ -61,6 +61,8 @@
   aside#contracts b { display: block; font-size: 10px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
   aside#contracts em { display: block; font-style: normal; font-size: 8px; letter-spacing: 0.12em; color: var(--faint); }
   aside#contracts .pay { color: var(--amber); font-size: 9px; white-space: nowrap; }
+  aside#contracts .route { display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(127,159,177,0.18); font-size: 7px; letter-spacing: 0.1em; color: var(--faint); }
+  aside#contracts .route b { color: var(--teal); font-weight: 500; white-space: nowrap; }
   section#log { position: fixed; left: 28px; bottom: 26px; width: 352px; padding: 14px 16px 12px;
     background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); pointer-events: none; }
   section#log h2 { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 9px; letter-spacing: 0.3em; color: var(--dim); font-weight: 500; }
@@ -117,12 +119,16 @@
     <div class="gauge hull"><label>HULL</label><div class="bar"><i id="hull-fill"></i></div><output id="hull-val">94%</output></div>
     <div class="stat"><label>DATA</label><strong id="data-val">1,840</strong><small>CREDITS</small></div>
     <div class="stat"><label>FUNDS</label><strong id="credits-val">320</strong><small>SCRIP</small></div>
+    <div class="stat"><label>SYSTEMS</label><strong>27</strong><small>CHARTED</small></div>
+    <div class="stat"><label>DAY</label><strong>12 / 90</strong><small>WINDOW</small></div>
+    <div class="stat"><label>CARGO</label><strong>6 / 12</strong><small>SLOTS</small></div>
   </div>
 </header>
 <aside id="objective">
   <span class="kicker">PRIMARY OBJECTIVE</span>
   <p id="objective-text">Chart the Vesper Reach</p>
   <div class="progress"><span>BODIES SURVEYED</span><b id="objective-progress">03 / 07</b></div>
+  <div class="progress" style="margin-top:7px"><span>SURVEY WINDOW</span><b>12 / 90 DAYS</b></div>
 </aside>
 <aside id="contracts">
   <h2>ACTIVE CONTRACTS <span>03</span></h2>
@@ -131,6 +137,7 @@
     <li><div><b>Recover the Whisper signal</b><em>INVESTIGATE · ARRAY</em></div><span class="pay">+250</span></li>
     <li><div><b>Wake the Vesta Gate</b><em>STORY · GATE</em></div><span class="pay">+300</span></li>
   </ul>
+  <div class="route"><span>NEXT BURN</span><b>AURELIA · 14 FUEL · 3 DAYS</b></div>
 </aside>
 <section id="log">
   <h2>SURVEY LOG <span>● LIVE</span></h2>
