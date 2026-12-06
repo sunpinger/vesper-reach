@@ -21,7 +21,7 @@ export const BODY_KINDS = {
 const TARGETS = [
   {
     id: 'aurelia', name: 'AURELIA', kind: 'gas', x: 4650, y: 1450, radius: 372,
-    ring: true, tint: '#e7c08b', atmosphere: '#ffd6a0', seed: 11, reward: 120,
+    ring: true, tint: '#e6b06d', atmosphere: '#ffd39a', seed: 11, reward: 120,
     resources: [['HELIUM-3', 0.74], ['HYDROGEN', 0.58], ['RING ICE', 0.46]],
     lore: 'A banded giant with a bright ring of frozen volatiles. Its upper atmosphere is laced with helium-3.',
     log: 'Ring ice, helium-3 traces',
@@ -79,7 +79,7 @@ const TARGETS = [
 
 /** Small charted rocks and moons that make the Reach feel inhabited; they are scenery, not survey contracts. */
 const MINOR_WORLDS = [
-  { name: 'VERGE-2', kind: 'rock', x: 3940, y: 1370, radius: 46, tint: '#c8b7a2' },
+  { name: 'VERGE-2', kind: 'ice', x: 3940, y: 1370, radius: 50, tint: '#9fe6f2' },
   { name: 'TALOS-3', kind: 'ice', x: 1080, y: 2060, radius: 72, tint: '#b6e4f0' },
   { name: 'KHEPRI', kind: 'rock', x: 2150, y: 780, radius: 58, tint: '#b9a58d' },
   { name: 'NOMAD', kind: 'ice', x: 3060, y: 940, radius: 42, tint: '#d1f0ff' },
