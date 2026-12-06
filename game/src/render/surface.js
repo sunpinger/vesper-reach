@@ -83,6 +83,7 @@ export function drawSurface(context, surface, cameraX, time, width = 1280, heigh
   for (const sample of surface.samples) {
     if (!sample.taken) drawSample(context, sample, time);
   }
+  drawTracks(context, surface, surface.rover.x);
   drawRover(context, surface.rover, surface, time);
   context.restore();
 
@@ -265,6 +266,18 @@ function drawSample(context, sample, time) {
   context.ellipse(0, 0, 11, 3, 0, 0, TAU);
   context.fill();
   context.restore();
+}
+
+function drawTracks(context, surface, x) {
+  for (let i = 1; i <= 18; i += 1) {
+    const tx = x - i * 13;
+    const ty = surface.terrain(tx);
+    context.globalAlpha = 0.10 + (1 - i / 22) * 0.12;
+    context.fillStyle = '#0a1117';
+    context.fillRect(tx - 4, ty + 4, 9, 2);
+    context.fillRect(tx - 4, ty + 11, 9, 2);
+  }
+  context.globalAlpha = 1;
 }
 
 function drawRover(context, rover, surface, time) {

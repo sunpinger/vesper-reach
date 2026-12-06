@@ -41,17 +41,17 @@
   .bar i { position: absolute; inset: 0 auto 0 0; width: 60%; background: var(--teal); box-shadow: 0 0 10px rgba(111,231,216,0.5); }
   .gauge.hull .bar i { background: var(--amber); box-shadow: 0 0 10px rgba(255,201,120,0.45); }
   .gauge output { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.12em; color: var(--ink); }
-  .stat { min-width: 74px; text-align: right; }
+  .stat { min-width: 74px; text-align: right; padding: 6px 10px; background: rgba(7,15,25,0.46); border: 1px solid rgba(111,231,216,0.14); border-radius: 3px; }
   .stat strong { display: block; font-size: 22px; font-weight: 500; letter-spacing: 0.05em; }
   .stat small { font-size: 8px; letter-spacing: 0.2em; color: var(--dim); }
-  aside#objective { position: fixed; top: 104px; right: 28px; width: 254px; padding: 16px 18px;
+  aside#objective { border-radius: 4px; position: fixed; top: 104px; right: 28px; width: 254px; padding: 16px 18px;
     background: var(--panel); border: 1px solid var(--line); border-right: 2px solid var(--teal);
     backdrop-filter: blur(8px); pointer-events: none; }
   aside#objective .kicker { font-size: 8px; letter-spacing: 0.3em; color: var(--teal); }
   aside#objective p { margin: 9px 0 8px; font-size: 13px; line-height: 1.35; }
   aside#objective .progress { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.12em; color: var(--dim); }
   aside#objective .progress b { color: var(--amber); font-weight: 500; }
-  aside#contracts { position: fixed; top: 104px; left: 28px; width: 254px; padding: 13px 18px 11px;
+  aside#contracts { border-radius: 4px; position: fixed; top: 104px; left: 28px; width: 254px; padding: 13px 18px 11px;
     background: var(--panel); border: 1px solid var(--line); border-left: 2px solid var(--amber); backdrop-filter: blur(8px); pointer-events: none; }
   aside#contracts h2 { display: flex; justify-content: space-between; margin: 0 0 4px; font-size: 8px; letter-spacing: 0.3em; color: var(--dim); font-weight: 500; }
   aside#contracts h2 span { color: var(--amber); }
@@ -63,7 +63,7 @@
   aside#contracts .pay { color: var(--amber); font-size: 9px; white-space: nowrap; }
   aside#contracts .route { display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(127,159,177,0.18); font-size: 7px; letter-spacing: 0.1em; color: var(--faint); }
   aside#contracts .route b { color: var(--teal); font-weight: 500; white-space: nowrap; }
-  section#log { position: fixed; left: 28px; bottom: 26px; width: 352px; padding: 14px 16px 12px;
+  section#log { border-radius: 4px; position: fixed; left: 28px; bottom: 26px; width: 352px; padding: 14px 16px 12px;
     background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); pointer-events: none; }
   section#log h2 { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 9px; letter-spacing: 0.3em; color: var(--dim); font-weight: 500; }
   section#log h2 span { color: var(--teal); }
@@ -75,7 +75,7 @@
   section#log li b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
   section#log li em { font-style: normal; color: var(--dim); font-size: 9.5px; }
   section#log li .gain { color: var(--amber); font-size: 10px; white-space: nowrap; }
-  section#scanner { position: fixed; right: 28px; bottom: 26px; width: 254px; padding: 14px 18px 15px;
+  section#scanner { border-radius: 4px; position: fixed; right: 28px; bottom: 26px; width: 254px; padding: 14px 18px 15px;
     background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); pointer-events: none; }
   section#scanner .scan-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
   section#scanner .scan-head span { font-size: 8px; letter-spacing: 0.3em; color: var(--dim); }
@@ -89,7 +89,7 @@
   #toast .tag { font-size: 8px; letter-spacing: 0.4em; color: var(--amber); }
   #toast h3 { margin: 7px 0 3px; font-size: 26px; font-weight: 500; letter-spacing: 0.24em; text-shadow: 0 0 24px rgba(111,231,216,0.4); }
   #toast p { margin: 0; font-size: 10px; letter-spacing: 0.18em; color: var(--dim); }
-  #commandbar { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; gap: 18px;
+  #commandbar { border-radius: 4px; position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; gap: 18px;
     padding: 8px 14px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px);
     font-size: 8px; letter-spacing: 0.16em; color: var(--dim); pointer-events: none; }
   #commandbar kbd { font-family: inherit; color: var(--teal); border: 1px solid rgba(111,231,216,0.35); padding: 2px 5px; margin-right: 4px; font-size: 7px; }
