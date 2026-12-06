@@ -23,6 +23,7 @@ export function createHUD() {
     boot: document.getElementById('boot'),
     topbar: document.getElementById('topbar'),
     objectiveBox: document.getElementById('objective'),
+    contractsBox: document.getElementById('contracts'),
     logBox: document.getElementById('log'),
     scannerBox: document.getElementById('scanner'),
   };
@@ -92,6 +93,7 @@ export function createHUD() {
       const display = visible ? '' : 'none';
       elements.topbar.style.display = display;
       elements.objectiveBox.style.display = display;
+      elements.contractsBox.style.display = display;
       elements.logBox.style.display = display;
       elements.scannerBox.style.display = display;
     },

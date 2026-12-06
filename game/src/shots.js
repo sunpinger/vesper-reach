@@ -22,7 +22,30 @@ export function stageShot(name, world) {
   world.screen = 'play';
   world.mode = 'orbit';
   world.surface = null;
-  if (name === 'cover') {
+  if (name === 'menu') {
+    world.screen = 'title';
+    mark(system, ['aurelia', 'cinder', 'whisper']);
+    world.data = 1840;
+    world.credits = 320;
+    world.elapsed = 5216;
+    world.ship.x = 4050;
+    world.ship.y = 1800;
+    world.ship.angle = -0.78;
+    world.ship.vx = 74;
+    world.ship.vy = -28;
+    world.ship.fuel = 62;
+    world.ship.hull = 94;
+    world.ship.thrusting = true;
+    world.ship.boosting = true;
+    world.camera.x = 4300;
+    world.camera.y = 1510;
+    world.camera.zoom = 0.80;
+    log(world, [
+      ['14:22', 'AURELIA', 'Ring ice, helium-3 traces', 120],
+      ['14:19', 'WHISPER ARRAY', 'Signal triangulated', 250],
+      ['14:11', 'CINDER MOON', 'Silicate vents mapped', 90],
+    ]);
+  } else if (name === 'cover') {
     mark(system, ['aurelia', 'cinder', 'whisper']);
     world.data = 1840;
     world.credits = 320;
@@ -72,9 +95,9 @@ export function stageShot(name, world) {
     world.credits = 410;
     world.elapsed = 6890;
     const nacre = system.targets.find((body) => body.id === 'nacre');
-    world.ship.x = nacre.x - 430;
+    world.ship.x = nacre.x - 340;
     world.ship.y = nacre.y - 250;
-    world.ship.angle = 0.53;
+    world.ship.angle = 0.63;
     world.ship.vx = 18;
     world.ship.vy = -4;
     world.ship.fuel = 48;

@@ -243,7 +243,7 @@ function frame(now) {
 if (shot) {
   stageShot(shot, world);
   hud.setBoot(true);
-  hud.setVisible(shot !== 'title' && shot !== 'map');
+  hud.setVisible(shot !== 'title' && shot !== 'menu' && shot !== 'map');
   hud.sync(world);
   updateHUD();
   let painted = 0;

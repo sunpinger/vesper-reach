@@ -13,7 +13,7 @@
     --amber: #ffc978;
     --rose: #ff7d92;
     --violet: #c792ff;
-    --panel: rgba(7, 15, 25, 0.58);
+    --panel: rgba(7, 15, 25, 0.80);
     --line: rgba(111, 231, 216, 0.22);
   }
   * { box-sizing: border-box; }
@@ -51,6 +51,16 @@
   aside#objective p { margin: 9px 0 8px; font-size: 13px; line-height: 1.35; }
   aside#objective .progress { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.12em; color: var(--dim); }
   aside#objective .progress b { color: var(--amber); font-weight: 500; }
+  aside#contracts { position: fixed; top: 104px; left: 28px; width: 254px; padding: 13px 18px 11px;
+    background: var(--panel); border: 1px solid var(--line); border-left: 2px solid var(--amber); backdrop-filter: blur(8px); pointer-events: none; }
+  aside#contracts h2 { display: flex; justify-content: space-between; margin: 0 0 4px; font-size: 8px; letter-spacing: 0.3em; color: var(--dim); font-weight: 500; }
+  aside#contracts h2 span { color: var(--amber); }
+  aside#contracts ul { list-style: none; margin: 0; padding: 0; }
+  aside#contracts li { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(127,159,177,0.12); }
+  aside#contracts li:first-child { border-top: 0; }
+  aside#contracts b { display: block; font-size: 10px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  aside#contracts em { display: block; font-style: normal; font-size: 8px; letter-spacing: 0.12em; color: var(--faint); }
+  aside#contracts .pay { color: var(--amber); font-size: 9px; white-space: nowrap; }
   section#log { position: fixed; left: 28px; bottom: 26px; width: 352px; padding: 14px 16px 12px;
     background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px); pointer-events: none; }
   section#log h2 { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 9px; letter-spacing: 0.3em; color: var(--dim); font-weight: 500; }
@@ -96,7 +106,7 @@
 <header id="topbar">
   <div class="brand">
     <div class="brand-mark"><span>◆</span></div>
-    <div><h1>VESPER REACH</h1><p>DEEP SPACE SURVEY // SECTOR 07</p></div>
+    <div><h1>VESPER REACH</h1><p>DEEP SPACE SURVEY // 27 WORLDS · SECTOR 07</p></div>
   </div>
   <div class="gauges">
     <div class="gauge fuel"><label>FUEL</label><div class="bar"><i id="fuel-fill"></i></div><output id="fuel-val">62%</output></div>
@@ -109,6 +119,14 @@
   <span class="kicker">PRIMARY OBJECTIVE</span>
   <p id="objective-text">Chart the Vesper Reach</p>
   <div class="progress"><span>BODIES SURVEYED</span><b id="objective-progress">03 / 07</b></div>
+</aside>
+<aside id="contracts">
+  <h2>ACTIVE CONTRACTS <span>03</span></h2>
+  <ul>
+    <li><div><b>Chart Aurelia's ring</b><em>SURVEY · AURELIA</em></div><span class="pay">+120</span></li>
+    <li><div><b>Recover the Whisper signal</b><em>INVESTIGATE · ARRAY</em></div><span class="pay">+250</span></li>
+    <li><div><b>Wake the Vesta Gate</b><em>STORY · GATE</em></div><span class="pay">+300</span></li>
+  </ul>
 </aside>
 <section id="log">
   <h2>SURVEY LOG <span>● LIVE</span></h2>

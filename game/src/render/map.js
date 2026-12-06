@@ -99,17 +99,17 @@ export function drawMap(context, system, ship, selected, time, width = 1280, hei
   for (const body of system.bodies) {
     const x = mapX(body.x);
     const y = mapY(body.y);
-    const r = Math.max(8, body.radius * scale * 1.7);
+    const r = body.minor ? Math.max(2.2, body.radius * scale * 0.7) : Math.max(8, body.radius * scale * 1.7);
     context.save();
     context.translate(x, y);
     const glow = context.createRadialGradient(0, 0, r * 0.6, 0, 0, r * 2.2);
-    glow.addColorStop(0, hexAlpha(body.tint, body.scanned ? 0.24 : 0.10));
+    glow.addColorStop(0, hexAlpha(body.tint, body.minor ? 0.08 : body.scanned ? 0.24 : 0.10));
     glow.addColorStop(1, hexAlpha(body.tint, 0));
     context.fillStyle = glow;
     context.beginPath();
     context.arc(0, 0, r * 2.2, 0, TAU);
     context.fill();
-    context.fillStyle = body.scanned ? body.tint : darken(body.tint, 45);
+    context.fillStyle = body.minor ? hexAlpha(body.tint, 0.55) : body.scanned ? body.tint : darken(body.tint, 45);
     context.beginPath();
     context.arc(0, 0, r, 0, TAU);
     context.fill();
@@ -120,6 +120,7 @@ export function drawMap(context, system, ship, selected, time, width = 1280, hei
       context.ellipse(0, 0, r * 1.7, r * 0.5, -0.3, 0, TAU);
       context.stroke();
     }
+    if (body.minor) { context.restore(); continue; }
     context.fillStyle = body.scanned ? PALETTE.teal : 'rgba(127,159,177,0.6)';
     context.font = '8px "SFMono-Regular", ui-monospace, monospace';
     context.textAlign = 'center';

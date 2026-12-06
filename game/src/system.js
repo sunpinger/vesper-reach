@@ -77,6 +77,30 @@ const TARGETS = [
   },
 ];
 
+/** Small charted rocks and moons that make the Reach feel inhabited; they are scenery, not survey contracts. */
+const MINOR_WORLDS = [
+  { name: 'VERGE-2', kind: 'rock', x: 3940, y: 1370, radius: 46, tint: '#c8b7a2' },
+  { name: 'TALOS-3', kind: 'ice', x: 1080, y: 2060, radius: 72, tint: '#b6e4f0' },
+  { name: 'KHEPRI', kind: 'rock', x: 2150, y: 780, radius: 58, tint: '#b9a58d' },
+  { name: 'NOMAD', kind: 'ice', x: 3060, y: 940, radius: 42, tint: '#d1f0ff' },
+  { name: 'ORISON', kind: 'ocean', x: 5180, y: 850, radius: 96, tint: '#74c7ef' },
+  { name: 'SABLE', kind: 'volcanic', x: 6250, y: 1980, radius: 84, tint: '#d77f60' },
+  { name: 'PERIHELION', kind: 'rock', x: 6550, y: 3380, radius: 64, tint: '#c0a48d' },
+  { name: 'MORROW', kind: 'ice', x: 5660, y: 4210, radius: 78, tint: '#a9e0ee' },
+  { name: 'LATTICE', kind: 'gas', x: 4230, y: 4300, radius: 132, tint: '#ead2a5' },
+  { name: 'HOLLOW', kind: 'rock', x: 2850, y: 4380, radius: 52, tint: '#a89a8b' },
+  { name: 'PELAGIC', kind: 'ocean', x: 2050, y: 3980, radius: 90, tint: '#6bbbe6' },
+  { name: 'RIFT-9', kind: 'volcanic', x: 1180, y: 3700, radius: 66, tint: '#d88765' },
+  { name: 'ANVIL', kind: 'rock', x: 760, y: 2980, radius: 74, tint: '#b8a390' },
+  { name: 'MERIDIAN', kind: 'ice', x: 980, y: 1420, radius: 56, tint: '#b8e9f4' },
+  { name: 'CALDERA', kind: 'volcanic', x: 2320, y: 2460, radius: 48, tint: '#e09270' },
+  { name: 'VANTAGE', kind: 'rock', x: 3000, y: 2950, radius: 40, tint: '#c2af9c' },
+  { name: 'SERAPH', kind: 'gas', x: 4700, y: 2860, radius: 118, tint: '#dec59a' },
+  { name: 'TIDEWELL', kind: 'ocean', x: 4020, y: 3300, radius: 62, tint: '#73c7e9' },
+  { name: 'LAST LIGHT', kind: 'ice', x: 1800, y: 4880, radius: 50, tint: '#c6eff8' },
+  { name: 'THE NEEDLE', kind: 'rock', x: 5920, y: 520, radius: 36, tint: '#b3a28f' },
+];
+
 const STATION = {
   id: 'wayfarer', name: 'WAYFARER STATION', kind: 'station', x: 3320, y: 2280, radius: 112,
   tint: '#9bd6c7', ring: false, seed: 3, reward: 0,
@@ -94,6 +118,21 @@ export function createSystem() {
     resourceBars: body.resources.map(([name, value]) => ({ name, value })),
     surfaceSeed: body.seed * 7919 + 13,
   }));
+  const minors = MINOR_WORLDS.map((body, index) => ({
+    ...body,
+    index: bodies.length + index,
+    scanned: true,
+    scan: 1,
+    visited: false,
+    samples: 0,
+    minor: true,
+    resourceBars: [],
+    surfaceSeed: 900 + index * 31,
+    log: 'Minor body',
+    reward: 0,
+    lore: 'A minor body in the Vesper Reach.',
+    surface: false,
+  }));
   const random = mulberry32(90421);
   const asteroids = [];
   for (let i = 0; i < 120; i += 1) {
@@ -110,7 +149,7 @@ export function createSystem() {
   return {
     star: { x: SECTOR.width / 2, y: SECTOR.height / 2 + 120, radius: 420 },
     station: { ...STATION, scanned: true, scan: 1, visited: true, resourceBars: [] },
-    bodies,
+    bodies: [...bodies, ...minors],
     targets: bodies.filter((body) => body.kind !== 'station'),
     asteroids,
     scannedCount: 0,

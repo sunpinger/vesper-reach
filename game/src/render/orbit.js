@@ -40,6 +40,7 @@ export function drawOrbit(context, world, camera, time, options = {}) {
 
   // World labels in screen space so they stay readable at any zoom.
   for (const body of system.bodies) {
+    if (body.minor) continue;
     const x = width / 2 + (body.x - camera.x) * zoom;
     const y = height / 2 + (body.y - camera.y) * zoom;
     if (x < -160 || x > width + 160 || y < -80 || y > height + 80) continue;
