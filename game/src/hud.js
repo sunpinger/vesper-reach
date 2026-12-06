@@ -18,6 +18,7 @@ export function createHUD() {
     toastTitle: document.getElementById('toast-title'),
     toastSub: document.getElementById('toast-sub'),
     prompt: document.getElementById('prompt'),
+    commandbar: document.getElementById('commandbar'),
     promptKey: document.getElementById('prompt-key'),
     promptText: document.getElementById('prompt-text'),
     boot: document.getElementById('boot'),
@@ -96,6 +97,7 @@ export function createHUD() {
       elements.contractsBox.style.display = display;
       elements.logBox.style.display = display;
       elements.scannerBox.style.display = display;
+      elements.commandbar.style.display = display;
     },
     setBoot(hidden) {
       elements.boot.classList.toggle('hide', hidden);

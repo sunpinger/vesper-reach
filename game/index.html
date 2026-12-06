@@ -87,6 +87,10 @@
   #toast .tag { font-size: 8px; letter-spacing: 0.4em; color: var(--amber); }
   #toast h3 { margin: 7px 0 3px; font-size: 26px; font-weight: 500; letter-spacing: 0.24em; text-shadow: 0 0 24px rgba(111,231,216,0.4); }
   #toast p { margin: 0; font-size: 10px; letter-spacing: 0.18em; color: var(--dim); }
+  #commandbar { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; gap: 18px;
+    padding: 8px 14px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(8px);
+    font-size: 8px; letter-spacing: 0.16em; color: var(--dim); pointer-events: none; }
+  #commandbar kbd { font-family: inherit; color: var(--teal); border: 1px solid rgba(111,231,216,0.35); padding: 2px 5px; margin-right: 4px; font-size: 7px; }
   #prompt { position: fixed; left: 50%; bottom: 112px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
     font-size: 10px; letter-spacing: 0.26em; color: var(--dim); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
   #prompt.show { opacity: 1; }
@@ -143,6 +147,7 @@
 </section>
 <div id="toast"><span class="tag">DISCOVERY</span><h3 id="toast-title">WHISPER ARRAY</h3><p id="toast-sub">Signal triangulated · +250 data</p></div>
 <div id="prompt"><kbd id="prompt-key">ENTER</kbd><span id="prompt-text">LAUNCH</span></div>
+<div id="commandbar"><span><kbd>W</kbd>THRUST</span><span><kbd>SPACE</kbd>SCAN</span><span><kbd>E</kbd>LAND</span><span><kbd>M</kbd>CHART</span><span><kbd>SHIFT</kbd>BOOST</span></div>
 <div id="boot"><div class="boot-inner"><h1>VESPER REACH</h1><p>INITIALISING SURVEY SYSTEMS</p></div></div>
 <script type="module" src="./src/main.js"></script>
 </body>
