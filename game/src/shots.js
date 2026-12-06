@@ -37,6 +37,8 @@ export function stageShot(name, world) {
     world.ship.hull = 94;
     world.ship.thrusting = true;
     world.ship.boosting = true;
+    world.ship.scanning = system.targets.find((body) => body.id === 'aurelia');
+    world.ship.scanProgress = 0.64;
     world.camera.x = 4300;
     world.camera.y = 1510;
     world.camera.zoom = 0.80;
