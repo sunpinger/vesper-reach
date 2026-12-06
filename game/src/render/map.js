@@ -1,10 +1,14 @@
 // The navigation console: a chart of the whole sector with orbit rings, surveyed marks, a
 // plotted course and a target dossier. It is a drawing, not a second world.
 import { PALETTE, SECTOR } from '../config.js';
-import { TAU } from '../math.js';
+import { mulberry32, TAU } from '../math.js';
 import { darken, lighten } from './planet.js';
 
 const PAD = { left: 76, right: 396, top: 96, bottom: 82 };
+const MAP_STARS = (() => {
+  const random = mulberry32(4812);
+  return Array.from({ length: 280 }, () => ({ x: random(), y: random(), a: 0.08 + random() * 0.35, r: 0.4 + random() * 1.1 }));
+})();
 
 export function drawMap(context, system, ship, selected, time, width = 1280, height = 720) {
   const background = context.createLinearGradient(0, 0, 0, height);
@@ -31,6 +35,13 @@ export function drawMap(context, system, ship, selected, time, width = 1280, hei
   const offsetY = PAD.top + (innerH - SECTOR.height * scale) / 2;
   const mapX = (x) => offsetX + x * scale;
   const mapY = (y) => offsetY + y * scale;
+
+  for (const star of MAP_STARS) {
+    context.globalAlpha = star.a;
+    context.fillStyle = '#d8efff';
+    context.fillRect(PAD.left + star.x * (width - PAD.left - PAD.right), PAD.top + star.y * (height - PAD.top - PAD.bottom), star.r, star.r);
+  }
+  context.globalAlpha = 1;
 
   // Grid.
   context.strokeStyle = 'rgba(111,231,216,0.08)';
