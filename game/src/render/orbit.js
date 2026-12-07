@@ -72,8 +72,37 @@ export function drawOrbit(context, world, camera, time, options = {}) {
   }
 
   drawRadar(context, system, ship, width, height);
+  if (world.orbitFind) drawOrbitFind(context, world.orbitFind);
   if (ship.scanning && ship.scanProgress > 0) drawAnalysis(context, ship.scanning, ship.scanProgress, width, height);
   if (options.title !== false) drawTitle(context, height);
+}
+
+function drawOrbitFind(context, entry) {
+  const x = 340;
+  const y = 124;
+  const w = 548;
+  const h = 118;
+  context.save();
+  context.fillStyle = 'rgba(7,15,25,0.93)';
+  context.fillRect(x, y, w, h);
+  context.strokeStyle = 'rgba(111,231,216,0.34)';
+  context.strokeRect(x, y, w, h);
+  context.fillStyle = PALETTE.teal;
+  context.fillRect(x, y, 4, h);
+  context.textAlign = 'left';
+  context.fillStyle = PALETTE.teal;
+  context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText(entry.kicker, x + 18, y + 24);
+  context.fillStyle = PALETTE.ink;
+  context.font = '300 24px "Avenir Next", "Helvetica Neue", sans-serif';
+  context.fillText(entry.name, x + 18, y + 50);
+  context.fillStyle = 'rgba(217,237,246,0.72)';
+  context.font = '9px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText(entry.detail, x + 18, y + 76);
+  context.fillStyle = PALETTE.amber;
+  context.font = '9px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText(entry.route, x + 18, y + 100);
+  context.restore();
 }
 
 function drawRadar(context, system, ship, width, height) {

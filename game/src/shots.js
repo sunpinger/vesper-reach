@@ -39,6 +39,7 @@ export function stageShot(name, world) {
     world.ship.boosting = true;
     world.ship.scanning = system.targets.find((body) => body.id === 'aurelia');
     world.ship.scanProgress = 0.64;
+    world.orbitFind = { kicker: 'ORBITAL FIND', name: 'AURELIA', detail: 'Ring ice, helium-3 traces · +120 DATA', route: 'NEW ROUTE: 6-FUEL DRIFT TO WHISPER ARRAY' };
     world.camera.x = 4300;
     world.camera.y = 1510;
     world.camera.zoom = 0.80;
@@ -63,6 +64,7 @@ export function stageShot(name, world) {
     world.ship.boosting = true;
     world.ship.scanning = system.targets.find((body) => body.id === 'aurelia');
     world.ship.scanProgress = 0.64;
+    world.orbitFind = { kicker: 'ORBITAL FIND', name: 'AURELIA', detail: 'Ring ice, helium-3 traces · +120 DATA', route: 'NEW ROUTE: 6-FUEL DRIFT TO WHISPER ARRAY' };
     world.camera.x = 4300;
     world.camera.y = 1510;
     world.camera.zoom = 0.80;
@@ -116,6 +118,30 @@ export function stageShot(name, world) {
       ['16:02', 'NACRE', 'Ice shelf survey underway', 0],
       ['15:47', 'ANOMALY', 'Cryo-volcanic plume', 60],
       ['15:04', 'VESTA GATE', 'Resonance echo on long-range', 0],
+    ]);
+  } else if (name === 'debrief') {
+    mark(system, system.targets.map((body) => body.id));
+    world.data = 2730;
+    world.credits = 490;
+    world.elapsed = 86400;
+    world.ship.fuel = 6;
+    world.ship.hull = 72;
+    world.camera.x = system.targets.find((body) => body.id === 'gate').x - 80;
+    world.camera.y = system.targets.find((body) => body.id === 'gate').y - 40;
+    world.camera.zoom = 0.88;
+    world.ship.x = system.camera?.x ?? system.targets.find((body) => body.id === 'gate').x + 280;
+    world.ship.y = system.targets.find((body) => body.id === 'gate').y + 140;
+    world.ship.angle = -2.4;
+    world.screen = 'debrief';
+    world.debrief = {
+      data: '2,730', days: '18 / 20', fuel: '6 / 100', discoveries: '12 / 12',
+      route: ['AURELIA', 'CINDER MOON', 'NACRE', 'VESTA GATE'],
+    };
+    log(world, [
+      ['18:44', 'VESTA GATE', 'Precursor gate opened', 300],
+      ['18:31', 'NACRE', 'Deep ice shelf charted', 140],
+      ['17:58', 'CINDER MOON', 'Silicate vents mapped', 90],
+      ['17:32', 'WHISPER ARRAY', 'Signal triangulated', 250],
     ]);
   } else if (name === 'surface') {
     mark(system, ['aurelia', 'cinder', 'whisper', 'ember', 'nacre']);

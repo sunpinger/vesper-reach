@@ -14,7 +14,7 @@ import { emitDiscovery, emitScanRing, emitThrust, updateEffects } from './render
 import { drawOrbit } from './render/orbit.js';
 import { drawMap, pickBody } from './render/map.js';
 import { drawSurface } from './render/surface.js';
-import { drawEndScreen, drawPauseScreen, drawReticle, drawTitleScreen } from './render/screens.js';
+import { drawDebrief, drawEndScreen, drawPauseScreen, drawReticle, drawTitleScreen } from './render/screens.js';
 import { stageShot } from './shots.js';
 import { clamp } from './math.js';
 
@@ -71,6 +71,7 @@ function drawFrame(time) {
   }
 
   if (world.screen === 'title') drawTitleScreen(context, time);
+  if (world.screen === 'debrief' && world.debrief) drawDebrief(context, world.debrief, time);
   if (world.screen === 'paused') drawPauseScreen(context);
   if (world.screen === 'won' || world.screen === 'lost') {
     drawEndScreen(context, world.screen === 'won', {
@@ -243,7 +244,7 @@ function frame(now) {
 if (shot) {
   stageShot(shot, world);
   hud.setBoot(true);
-  hud.setVisible(shot !== 'title' && shot !== 'map');
+  hud.setVisible(shot !== 'title' && shot !== 'map' && shot !== 'debrief');
   hud.sync(world);
   updateHUD();
   let painted = 0;

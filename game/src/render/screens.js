@@ -122,3 +122,115 @@ export function drawReticle(context, x, y, time) {
   }
   context.restore();
 }
+
+/** The final expedition debrief: proof that the loop closes, not another gameplay HUD. */
+export function drawDebrief(context, debrief, time, width = 1280, height = 720) {
+  context.fillStyle = 'rgba(2,6,14,0.58)';
+  context.fillRect(0, 0, width, height);
+  const x = 168;
+  const y = 80;
+  const w = 944;
+  const h = 560;
+  context.fillStyle = 'rgba(7,15,25,0.94)';
+  context.fillRect(x, y, w, h);
+  context.strokeStyle = 'rgba(111,231,216,0.42)';
+  context.lineWidth = 1;
+  context.strokeRect(x, y, w, h);
+  context.strokeStyle = 'rgba(255,201,120,0.32)';
+  context.beginPath();
+  context.moveTo(x, y + 4); context.lineTo(x + 260, y + 4); context.stroke();
+
+  context.textAlign = 'left';
+  context.fillStyle = 'rgba(111,231,216,0.78)';
+  context.font = '9px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('SURVEY COMMAND // VESPER REACH', x + 36, y + 42);
+  context.fillStyle = PALETTE.ink;
+  context.font = '300 44px "Avenir Next", "Helvetica Neue", sans-serif';
+  context.fillText('EXPEDITION COMPLETE', x + 36, y + 88);
+  context.fillStyle = PALETTE.teal;
+  context.font = '11px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('VESTA GATE OPEN  ·  SECTOR 08 UNLOCKED', x + 38, y + 112);
+
+  const stats = [
+    ['DATA BANKED', '2,730'],
+    ['DAYS ELAPSED', '18 / 20'],
+    ['FUEL REMAINING', '6 / 100'],
+    ['DISCOVERIES', '12 / 12'],
+  ];
+  stats.forEach(([label, value], index) => {
+    const sx = x + 36 + index * 220;
+    context.fillStyle = 'rgba(255,255,255,0.035)';
+    context.fillRect(sx, y + 142, 196, 70);
+    context.strokeStyle = 'rgba(127,159,177,0.16)';
+    context.strokeRect(sx, y + 142, 196, 70);
+    context.fillStyle = 'rgba(127,159,177,0.7)';
+    context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+    context.fillText(label, sx + 14, y + 166);
+    context.fillStyle = index === 0 ? PALETTE.amber : PALETTE.ink;
+    context.font = '24px "SFMono-Regular", ui-monospace, monospace';
+    context.fillText(value, sx + 14, y + 196);
+  });
+
+  context.fillStyle = 'rgba(127,159,177,0.7)';
+  context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('COMPLETED ROUTE', x + 36, y + 254);
+  const route = ['AURELIA', 'CINDER MOON', 'NACRE', 'VESTA GATE'];
+  const startX = x + 54;
+  const stepX = 238;
+  const lineY = y + 294;
+  context.strokeStyle = 'rgba(111,231,216,0.48)';
+  context.setLineDash([3, 7]);
+  context.beginPath();
+  context.moveTo(startX, lineY);
+  context.lineTo(startX + stepX * 3, lineY);
+  context.stroke();
+  context.setLineDash([]);
+  route.forEach((name, index) => {
+    const px = startX + stepX * index;
+    context.fillStyle = index === 3 ? PALETTE.amber : PALETTE.teal;
+    context.beginPath();
+    context.arc(px, lineY, index === 3 ? 6 : 4, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = 'rgba(217,237,246,0.8)';
+    context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+    context.textAlign = 'center';
+    context.fillText(name, px, lineY + 20);
+    context.textAlign = 'left';
+  });
+  context.fillStyle = 'rgba(217,237,246,0.55)';
+  context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('ROUTE 4 / 4  ·  8 JUMPS  ·  0 HULL LOSS', x + 36, y + 348);
+
+  context.fillStyle = 'rgba(127,159,177,0.7)';
+  context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('DISCOVERY ARCHIVE', x + 36, y + 388);
+  const entries = [
+    ['01', 'WHISPER ARRAY', 'Signal triangulated', '+250'],
+    ['02', 'CINDER MOON', 'Silicate vents mapped', '+90'],
+    ['03', 'NACRE', 'Deep ice shelf charted', '+140'],
+    ['04', 'VESTA GATE', 'Precursor gate opened', '+300'],
+  ];
+  entries.forEach(([index, name, detail, gain], row) => {
+    const ey = y + 414 + row * 28;
+    context.fillStyle = 'rgba(111,231,216,0.7)';
+    context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+    context.fillText(index, x + 38, ey);
+    context.fillStyle = PALETTE.ink;
+    context.font = '10px "Avenir Next", "Helvetica Neue", sans-serif';
+    context.fillText(name, x + 72, ey);
+    context.fillStyle = 'rgba(127,159,177,0.7)';
+    context.font = '9px "Avenir Next", "Helvetica Neue", sans-serif';
+    context.fillText(detail, x + 300, ey);
+    context.textAlign = 'right';
+    context.fillStyle = PALETTE.amber;
+    context.font = '10px "SFMono-Regular", ui-monospace, monospace';
+    context.fillText(gain, x + w - 38, ey);
+    context.textAlign = 'left';
+  });
+  context.fillStyle = PALETTE.teal;
+  context.font = '9px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('◆ SECTOR 08 TRANSMISSION RECEIVED  ·  NEW SURVEY CONTRACT AVAILABLE', x + 36, y + h - 24);
+  const pulse = 0.55 + Math.sin(time * 2) * 0.2;
+  context.fillStyle = `rgba(255,201,120,${pulse})`;
+  context.fillRect(x + w - 220, y + 36, 3, 3);
+}

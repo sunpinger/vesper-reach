@@ -205,6 +205,42 @@ export function drawMap(context, system, ship, selected, time, width = 1280, hei
   context.stroke();
 
   drawMapPanels(context, system, ship, selected, width, height);
+  drawRouteChoice(context, width, height);
+}
+
+function drawRouteChoice(context, width, height) {
+  const x = 392;
+  const y = height - 168;
+  const w = 470;
+  const h = 144;
+  context.fillStyle = 'rgba(7,15,25,0.94)';
+  context.fillRect(x, y, w, h);
+  context.strokeStyle = 'rgba(111,231,216,0.30)';
+  context.strokeRect(x, y, w, h);
+  context.fillStyle = 'rgba(127,159,177,0.7)';
+  context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+  context.textAlign = 'left';
+  context.fillText('ROUTE DECISION // VESTA GATE', x + 18, y + 24);
+  const rows = [
+    ['FAST BURN', '14 FUEL · 0.6 DAY', 'NO RETURN', PALETTE.rose],
+    ['LONG DRIFT', '6 FUEL · 2.4 DAYS', 'HOME OK', PALETTE.teal],
+  ];
+  rows.forEach(([name, cost, note, colour], index) => {
+    const ry = y + 42 + index * 48;
+    context.fillStyle = colour;
+    context.fillRect(x + 18, ry, 3, 34);
+    context.fillStyle = PALETTE.ink;
+    context.font = '11px "Avenir Next", "Helvetica Neue", sans-serif';
+    context.fillText(name, x + 32, ry + 13);
+    context.fillStyle = 'rgba(127,159,177,0.78)';
+    context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+    context.fillText(cost, x + 32, ry + 30);
+    context.textAlign = 'right';
+    context.fillStyle = colour;
+    context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+    context.fillText(note, x + w - 18, ry + 20);
+    context.textAlign = 'left';
+  });
 }
 
 function drawMapPanels(context, system, ship, selected, width, height) {

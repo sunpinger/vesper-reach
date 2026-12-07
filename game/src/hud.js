@@ -2,6 +2,8 @@
 // prompts. Keeping text in DOM rather than the canvas gives crisp type at any window size.
 export function createHUD() {
   const elements = {
+    fuelLabel: document.getElementById('fuel-label'),
+    hullLabel: document.getElementById('hull-label'),
     fuel: document.getElementById('fuel-fill'),
     fuelValue: document.getElementById('fuel-val'),
     hull: document.getElementById('hull-fill'),
@@ -58,6 +60,12 @@ export function createHUD() {
     elements,
     sync(world) {
       const ship = world.ship;
+      const surface = world.mode === 'surface';
+      elements.fuelLabel.textContent = surface ? 'BATTERY' : 'FUEL';
+      elements.hullLabel.textContent = surface ? 'DRILL' : 'HULL';
+      elements.commandbar.innerHTML = surface
+        ? '<span><kbd>A D</kbd>DRIVE</span><span><kbd>SPACE</kbd>DRILL</span><span><kbd>E</kbd>EXIT</span><span><kbd>M</kbd>CHART</span>'
+        : '<span><kbd>W</kbd>THRUST</span><span><kbd>SPACE</kbd>SCAN</span><span><kbd>E</kbd>LAND</span><span><kbd>M</kbd>CHART</span><span><kbd>SHIFT</kbd>BOOST</span>';
       elements.fuel.style.width = `${Math.max(0, ship.fuel)}%`;
       elements.fuelValue.textContent = `${Math.round(ship.fuel)}%`;
       elements.hull.style.width = `${Math.max(0, ship.hull)}%`;

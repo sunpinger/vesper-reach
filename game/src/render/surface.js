@@ -86,6 +86,7 @@ export function drawSurface(context, surface, cameraX, time, width = 1280, heigh
   drawTracks(context, surface, surface.rover.x);
   drawRover(context, surface.rover, surface, time);
   context.restore();
+  drawSurfaceFind(context, surface, time);
 
   // Dust trails hang in screen space, in front of the ground.
   if (surface.dust > 0.02) {
@@ -266,6 +267,36 @@ function drawSample(context, sample, time) {
   context.ellipse(0, 0, 11, 3, 0, 0, TAU);
   context.fill();
   context.restore();
+}
+
+function drawSurfaceFind(context, surface, time) {
+  if (surface.collected < 3) return;
+  const x = 340;
+  const y = 124;
+  const w = 600;
+  const h = 118;
+  context.fillStyle = 'rgba(7,15,25,0.90)';
+  context.fillRect(x, y, w, h);
+  context.strokeStyle = 'rgba(255,201,120,0.32)';
+  context.strokeRect(x, y, w, h);
+  context.fillStyle = 'rgba(255,201,120,0.95)';
+  context.fillRect(x, y, 4, h);
+  context.textAlign = 'left';
+  context.fillStyle = 'rgba(255,201,120,0.9)';
+  context.font = '8px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('ROVER FIND', x + 18, y + 24);
+  context.fillStyle = PALETTE.ink;
+  context.font = '300 24px "Avenir Next", "Helvetica Neue", sans-serif';
+  context.fillText('GATE ALLOY SAMPLE', x + 18, y + 50);
+  context.fillStyle = 'rgba(217,237,246,0.72)';
+  context.font = '9px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('Vesta Gate match', x + 18, y + 76);
+  context.fillStyle = PALETTE.amber;
+  context.fillText('76% → 91%', x + 108, y + 76);
+  context.fillStyle = 'rgba(127,159,177,0.7)';
+  context.fillText('· +45 DATA', x + 190, y + 76);
+  context.fillStyle = PALETTE.teal;
+  context.fillText('SAFE DESCENT WINDOW UNLOCKED', x + 18, y + 100);
 }
 
 function drawTracks(context, surface, x) {
