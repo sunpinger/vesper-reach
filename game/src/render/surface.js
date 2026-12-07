@@ -273,7 +273,7 @@ function drawSurfaceFind(context, surface, time) {
   if (surface.collected < 3) return;
   const x = 340;
   const y = 124;
-  const w = 600;
+  const w = 480;
   const h = 118;
   context.fillStyle = 'rgba(7,15,25,0.90)';
   context.fillRect(x, y, w, h);
@@ -286,8 +286,8 @@ function drawSurfaceFind(context, surface, time) {
   context.font = '8px "SFMono-Regular", ui-monospace, monospace';
   context.fillText('ROVER FIND', x + 18, y + 24);
   context.fillStyle = PALETTE.ink;
-  context.font = '300 28px "Avenir Next", "Helvetica Neue", sans-serif';
-  context.fillText('GATE ALLOY SAMPLE', x + 18, y + 52);
+  context.font = '600 32px "Avenir Next", "Helvetica Neue", sans-serif';
+  context.fillText('GATE ALLOY SAMPLE', x + 18, y + 54);
   context.fillStyle = 'rgba(217,237,246,0.72)';
   context.font = '9px "SFMono-Regular", ui-monospace, monospace';
   context.fillText('Vesta Gate match', x + 18, y + 76);
@@ -297,6 +297,7 @@ function drawSurfaceFind(context, surface, time) {
   context.fillStyle = 'rgba(127,159,177,0.7)';
   context.fillText('· +45 DATA', x + 190, y + 76);
   context.fillStyle = PALETTE.teal;
+  context.font = '600 13px "Avenir Next", "Helvetica Neue", sans-serif';
   context.fillText('SAFE DESCENT WINDOW UNLOCKED', x + 18, y + 100);
 }
 

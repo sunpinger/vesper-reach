@@ -167,7 +167,7 @@ export function drawDebrief(context, debrief, time, width = 1280, height = 720) 
     context.font = '8px "SFMono-Regular", ui-monospace, monospace';
     context.fillText(label, sx + 14, y + 166);
     context.fillStyle = index === 0 ? PALETTE.amber : PALETTE.ink;
-    context.font = index === 0 ? '32px "SFMono-Regular", ui-monospace, monospace' : '22px "SFMono-Regular", ui-monospace, monospace';
+    context.font = index === 0 ? '38px "SFMono-Regular", ui-monospace, monospace' : '22px "SFMono-Regular", ui-monospace, monospace';
     context.fillText(value, sx + 14, y + 196);
   });
 

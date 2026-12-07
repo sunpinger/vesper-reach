@@ -73,7 +73,7 @@ export function drawOrbit(context, world, camera, time, options = {}) {
 
   drawRadar(context, system, ship, width, height);
   if (world.orbitFind) drawOrbitFind(context, world.orbitFind);
-  if (ship.scanning && ship.scanProgress > 0) drawAnalysis(context, ship.scanning, ship.scanProgress, width, height);
+  if (ship.scanning && ship.scanProgress > 0 && !world.orbitFind) drawAnalysis(context, ship.scanning, ship.scanProgress, width, height);
   if (options.title !== false) drawTitle(context, height);
 }
 
@@ -94,14 +94,14 @@ function drawOrbitFind(context, entry) {
   context.font = '8px "SFMono-Regular", ui-monospace, monospace';
   context.fillText(entry.kicker, x + 18, y + 24);
   context.fillStyle = PALETTE.ink;
-  context.font = '300 24px "Avenir Next", "Helvetica Neue", sans-serif';
-  context.fillText(entry.name, x + 18, y + 50);
+  context.font = '600 32px "Avenir Next", "Helvetica Neue", sans-serif';
+  context.fillText(entry.name, x + 18, y + 54);
   context.fillStyle = 'rgba(217,237,246,0.72)';
-  context.font = '9px "SFMono-Regular", ui-monospace, monospace';
-  context.fillText(entry.detail, x + 18, y + 76);
+  context.font = '12px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText(entry.detail, x + 18, y + 80);
   context.fillStyle = PALETTE.amber;
-  context.font = '9px "SFMono-Regular", ui-monospace, monospace';
-  context.fillText(entry.route, x + 18, y + 100);
+  context.font = '11px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText(entry.route, x + 18, y + 104);
   context.restore();
 }
 

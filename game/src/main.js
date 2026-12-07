@@ -97,7 +97,7 @@ function updateHUD() {
   }
   const near = nearestBody(world.system, world.ship.x, world.ship.y, 260);
   if (world.ship.scanning) {
-    hud.setScan(world.ship.scanning, world.ship.scanProgress, 'HOLD SPACE TO SCAN');
+    hud.setScan(world.ship.scanning, world.ship.scanProgress, world.ship.scanProgress >= 0.99 ? 'SURVEY COMPLETE' : 'HOLD SPACE TO SCAN');
   } else if (near) {
     hud.setScan(near, near.scanned ? 1 : 0, near.scanned ? 'SURVEY COMPLETE' : 'HOLD SPACE TO SCAN');
   } else if (stationDistance(world.system, world.ship.x, world.ship.y) < 160) {

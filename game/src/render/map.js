@@ -106,7 +106,7 @@ export function drawMap(context, system, ship, selected, time, width = 1280, hei
     const tx = mapX(selected.x);
     const ty = mapY(selected.y);
     context.strokeStyle = 'rgba(255,201,120,0.65)';
-    context.lineWidth = 1.4;
+    context.lineWidth = 2.2;
     context.setLineDash([6, 8]);
     context.beginPath();
     context.moveTo(sx, sy);
