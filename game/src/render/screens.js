@@ -145,11 +145,11 @@ export function drawDebrief(context, debrief, time, width = 1280, height = 720) 
   context.font = '9px "SFMono-Regular", ui-monospace, monospace';
   context.fillText('SURVEY COMMAND // VESPER REACH', x + 36, y + 42);
   context.fillStyle = PALETTE.ink;
-  context.font = '300 44px "Avenir Next", "Helvetica Neue", sans-serif';
-  context.fillText('EXPEDITION COMPLETE', x + 36, y + 88);
+  context.font = '300 46px "Avenir Next", "Helvetica Neue", sans-serif';
+  context.fillText('VESTA GATE OPEN', x + 36, y + 88);
   context.fillStyle = PALETTE.teal;
   context.font = '11px "SFMono-Regular", ui-monospace, monospace';
-  context.fillText('VESTA GATE OPEN  ·  SECTOR 08 UNLOCKED', x + 38, y + 112);
+  context.fillText('EXPEDITION COMPLETE  ·  SECTOR 08 UNLOCKED', x + 38, y + 112);
 
   const stats = [
     ['DATA BANKED', '2,730'],
@@ -167,7 +167,7 @@ export function drawDebrief(context, debrief, time, width = 1280, height = 720) 
     context.font = '8px "SFMono-Regular", ui-monospace, monospace';
     context.fillText(label, sx + 14, y + 166);
     context.fillStyle = index === 0 ? PALETTE.amber : PALETTE.ink;
-    context.font = '24px "SFMono-Regular", ui-monospace, monospace';
+    context.font = index === 0 ? '32px "SFMono-Regular", ui-monospace, monospace' : '22px "SFMono-Regular", ui-monospace, monospace';
     context.fillText(value, sx + 14, y + 196);
   });
 

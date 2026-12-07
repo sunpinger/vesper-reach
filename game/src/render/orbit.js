@@ -80,8 +80,8 @@ export function drawOrbit(context, world, camera, time, options = {}) {
 function drawOrbitFind(context, entry) {
   const x = 340;
   const y = 124;
-  const w = 548;
-  const h = 118;
+  const w = 420;
+  const h = 112;
   context.save();
   context.fillStyle = 'rgba(7,15,25,0.93)';
   context.fillRect(x, y, w, h);
@@ -245,7 +245,7 @@ function drawStation(context, station, time) {
 function drawShip(context, ship, time) {
   context.save();
   context.translate(ship.x, ship.y);
-  context.scale(1.75, 1.75);
+  context.scale(2.0, 2.0);
   context.rotate(ship.angle);
   const flame = ship.thrusting ? 1 : 0.2;
   if (ship.thrusting) {

@@ -209,10 +209,10 @@ export function drawMap(context, system, ship, selected, time, width = 1280, hei
 }
 
 function drawRouteChoice(context, width, height) {
-  const x = 392;
-  const y = height - 168;
-  const w = 470;
-  const h = 144;
+  const x = width - 342;
+  const y = 398;
+  const w = 310;
+  const h = 244;
   context.fillStyle = 'rgba(7,15,25,0.94)';
   context.fillRect(x, y, w, h);
   context.strokeStyle = 'rgba(111,231,216,0.30)';

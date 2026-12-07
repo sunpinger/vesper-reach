@@ -28,8 +28,8 @@ export function stageShot(name, world) {
     world.data = 1840;
     world.credits = 320;
     world.elapsed = 5216;
-    world.ship.x = 4050;
-    world.ship.y = 1800;
+    world.ship.x = 4110;
+    world.ship.y = 1710;
     world.ship.angle = -0.78;
     world.ship.vx = 74;
     world.ship.vy = -28;
@@ -38,7 +38,7 @@ export function stageShot(name, world) {
     world.ship.thrusting = true;
     world.ship.boosting = true;
     world.ship.scanning = system.targets.find((body) => body.id === 'aurelia');
-    world.ship.scanProgress = 0.64;
+    world.ship.scanProgress = 1;
     world.orbitFind = { kicker: 'ORBITAL FIND', name: 'AURELIA', detail: 'Ring ice, helium-3 traces · +120 DATA', route: 'NEW ROUTE: 6-FUEL DRIFT TO WHISPER ARRAY' };
     world.camera.x = 4300;
     world.camera.y = 1510;
@@ -53,8 +53,8 @@ export function stageShot(name, world) {
     world.data = 1840;
     world.credits = 320;
     world.elapsed = 5216;
-    world.ship.x = 4050;
-    world.ship.y = 1800;
+    world.ship.x = 4110;
+    world.ship.y = 1710;
     world.ship.angle = -0.78;
     world.ship.vx = 74;
     world.ship.vy = -28;
@@ -63,7 +63,7 @@ export function stageShot(name, world) {
     world.ship.thrusting = true;
     world.ship.boosting = true;
     world.ship.scanning = system.targets.find((body) => body.id === 'aurelia');
-    world.ship.scanProgress = 0.64;
+    world.ship.scanProgress = 1;
     world.orbitFind = { kicker: 'ORBITAL FIND', name: 'AURELIA', detail: 'Ring ice, helium-3 traces · +120 DATA', route: 'NEW ROUTE: 6-FUEL DRIFT TO WHISPER ARRAY' };
     world.camera.x = 4300;
     world.camera.y = 1510;

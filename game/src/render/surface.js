@@ -286,13 +286,14 @@ function drawSurfaceFind(context, surface, time) {
   context.font = '8px "SFMono-Regular", ui-monospace, monospace';
   context.fillText('ROVER FIND', x + 18, y + 24);
   context.fillStyle = PALETTE.ink;
-  context.font = '300 24px "Avenir Next", "Helvetica Neue", sans-serif';
-  context.fillText('GATE ALLOY SAMPLE', x + 18, y + 50);
+  context.font = '300 28px "Avenir Next", "Helvetica Neue", sans-serif';
+  context.fillText('GATE ALLOY SAMPLE', x + 18, y + 52);
   context.fillStyle = 'rgba(217,237,246,0.72)';
   context.font = '9px "SFMono-Regular", ui-monospace, monospace';
   context.fillText('Vesta Gate match', x + 18, y + 76);
   context.fillStyle = PALETTE.amber;
-  context.fillText('76% → 91%', x + 108, y + 76);
+  context.font = '12px "SFMono-Regular", ui-monospace, monospace';
+  context.fillText('76% → 91%', x + 120, y + 78);
   context.fillStyle = 'rgba(127,159,177,0.7)';
   context.fillText('· +45 DATA', x + 190, y + 76);
   context.fillStyle = PALETTE.teal;
@@ -315,7 +316,7 @@ function drawRover(context, rover, surface, time) {
   const tilt = rover.tilt;
   context.save();
   context.translate(rover.x, rover.y - 8);
-  context.scale(1.45, 1.45);
+  context.scale(1.7, 1.7);
   context.rotate(tilt);
   // Shadow.
   context.fillStyle = 'rgba(0,0,0,0.28)';
