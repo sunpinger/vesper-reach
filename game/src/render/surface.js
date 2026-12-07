@@ -225,8 +225,13 @@ function drawRuin(context, x, groundY, time, body) {
   context.moveTo(28, 0); context.lineTo(18, -150); context.lineTo(38, -150); context.lineTo(50, 0); context.closePath(); context.fill();
   context.beginPath();
   context.moveTo(-34, -148); context.quadraticCurveTo(4, -212, 34, -148); context.lineTo(28, -138); context.quadraticCurveTo(2, -190, -28, -138); context.closePath(); context.fill();
-  context.strokeStyle = `rgba(143,245,255,${0.28 + pulse * 0.25})`;
-  context.lineWidth = 1.4;
+  context.strokeStyle = `rgba(143,245,255,${0.34 + pulse * 0.3})`;
+  context.lineWidth = 2;
+  context.beginPath();
+  context.moveTo(-32, -146);
+  context.quadraticCurveTo(2, -202, 32, -146);
+  context.stroke();
+  context.lineWidth = 1.2;
   for (let i = 0; i < 4; i += 1) {
     context.beginPath();
     context.moveTo(-26 + i * 4, -20 - i * 26);
