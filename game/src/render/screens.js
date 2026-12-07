@@ -35,7 +35,7 @@ export function drawTitleScreen(context, time, width = 1280, height = 720) {
   context.fillText('Chart seven lost worlds. Find the gate before the dark finds you.', width / 2, height / 2 + 12);
   context.fillStyle = 'rgba(111,231,216,0.6)';
   context.font = '8px "SFMono-Regular", ui-monospace, monospace';
-  context.fillText('27 WORLDS  ·  7 SURVEY TARGETS  ·  3 ACTIVE CONTRACTS', width / 2, height / 2 + 36);
+  context.fillText('40 WORLDS  ·  7 SURVEY TARGETS  ·  3 ACTIVE CONTRACTS', width / 2, height / 2 + 36);
 
   const pulse = 0.55 + Math.sin(time * 2.4) * 0.25;
   context.fillStyle = `rgba(255,201,120,${pulse})`;

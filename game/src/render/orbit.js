@@ -22,6 +22,19 @@ export function drawOrbit(context, world, camera, time, options = {}) {
   drawAsteroids(context, system.asteroids, time);
   drawStation(context, system.station, time);
 
+  context.save();
+  context.strokeStyle = 'rgba(111,231,216,0.10)';
+  context.lineWidth = 1;
+  context.setLineDash([2, 9]);
+  for (const body of system.bodies) {
+    if (body.minor || !body.ring) continue;
+    context.beginPath();
+    context.ellipse(body.x, body.y, body.radius * 1.8, body.radius * 0.78, -0.18, 0, TAU);
+    context.stroke();
+  }
+  context.setLineDash([]);
+  context.restore();
+
   for (const body of system.bodies) {
     context.save();
     context.translate(body.x, body.y);

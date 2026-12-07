@@ -21,7 +21,7 @@ export const BODY_KINDS = {
 const TARGETS = [
   {
     id: 'aurelia', name: 'AURELIA', kind: 'gas', x: 4650, y: 1450, radius: 372,
-    ring: true, tint: '#e6b06d', atmosphere: '#ffd39a', seed: 11, reward: 120,
+    ring: true, tint: '#d99a56', atmosphere: '#ffc47a', seed: 11, reward: 120,
     resources: [['HELIUM-3', 0.74], ['HYDROGEN', 0.58], ['RING ICE', 0.46]],
     lore: 'A banded giant with a bright ring of frozen volatiles. Its upper atmosphere is laced with helium-3.',
     log: 'Ring ice, helium-3 traces',
@@ -99,6 +99,19 @@ const MINOR_WORLDS = [
   { name: 'TIDEWELL', kind: 'ocean', x: 4020, y: 3300, radius: 62, tint: '#67d9ee' },
   { name: 'LAST LIGHT', kind: 'ice', x: 1800, y: 4880, radius: 50, tint: '#d5f7ff' },
   { name: 'THE NEEDLE', kind: 'rock', x: 5920, y: 520, radius: 36, tint: '#b9a88f' },
+  { name: 'ESPER', kind: 'ice', x: 2680, y: 1120, radius: 54, tint: '#8fe6f4' },
+  { name: 'KIRIN', kind: 'gas', x: 5050, y: 2100, radius: 128, tint: '#e6b56e' },
+  { name: 'THALASSA', kind: 'ocean', x: 6150, y: 2700, radius: 88, tint: '#5fc8ee' },
+  { name: 'BLACKWELL', kind: 'rock', x: 5400, y: 1500, radius: 46, tint: '#b69e86' },
+  { name: 'SUNWARD', kind: 'volcanic', x: 3250, y: 1880, radius: 38, tint: '#ff8f67' },
+  { name: 'CANTICLE', kind: 'gas', x: 1420, y: 2500, radius: 106, tint: '#f0c97c' },
+  { name: 'TARNWICK', kind: 'ice', x: 800, y: 4200, radius: 60, tint: '#b5edff' },
+  { name: 'OKAPI', kind: 'rock', x: 3850, y: 2100, radius: 34, tint: '#cabb9e' },
+  { name: 'VIGIL', kind: 'gas', x: 3730, y: 1040, radius: 74, tint: '#dda9e8' },
+  { name: 'MORROW-2', kind: 'ice', x: 6200, y: 4200, radius: 64, tint: '#aee9f2' },
+  { name: 'KESTREL ROCK', kind: 'rock', x: 3500, y: 2790, radius: 28, tint: '#c3b09b' },
+  { name: 'AURORA SHOAL', kind: 'ice', x: 2400, y: 3320, radius: 82, tint: '#9fdcf0' },
+  { name: 'THE ANVIL', kind: 'volcanic', x: 4750, y: 4750, radius: 96, tint: '#e98a64' },
 ];
 
 const STATION = {

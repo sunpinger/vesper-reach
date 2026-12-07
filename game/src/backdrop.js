@@ -26,10 +26,10 @@ export function createBackdrop() {
     layers.push({ ...spec, stars });
   }
   const nebulae = [
-    { x: 0.18, y: 0.24, r: 0.52, colour: 'rgba(47,124,158,0.16)' },
-    { x: 0.82, y: 0.18, r: 0.44, colour: 'rgba(116,64,151,0.13)' },
-    { x: 0.68, y: 0.82, r: 0.58, colour: 'rgba(24,93,118,0.14)' },
-    { x: 0.35, y: 0.74, r: 0.38, colour: 'rgba(147,76,95,0.09)' },
+    { x: 0.18, y: 0.24, r: 0.52, colour: 'rgba(55,120,210,0.18)' },
+    { x: 0.82, y: 0.18, r: 0.44, colour: 'rgba(150,70,190,0.16)' },
+    { x: 0.68, y: 0.82, r: 0.58, colour: 'rgba(30,150,170,0.14)' },
+    { x: 0.35, y: 0.74, r: 0.38, colour: 'rgba(220,80,120,0.10)' },
   ];
   return { layers, nebulae };
 }
